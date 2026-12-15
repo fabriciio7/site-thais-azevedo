@@ -6,3 +6,11 @@ window.addEventListener('scroll', function () {
         header.classList.remove('topo-scroll');
     }
 });
+var linksDoMenu = document.querySelectorAll('.menu a');
+var checkboxMenu = document.getElementById('menu-toggle');
+
+linksDoMenu.forEach(function (link) {
+    link.addEventListener('click', function () {
+        checkboxMenu.checked = false;
+    });
+});

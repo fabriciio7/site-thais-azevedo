@@ -1,3 +1,7 @@
+html {
+    scroll-behavior: smooth;
+}
+
 :root {
     --fundo: #FFFFFF;
     --bege: #F5EDE4;
@@ -80,7 +84,7 @@ img {
 }
 
 .menu a:hover {
-    color: var(--dourado);
+    color: gray
 }
 
 
@@ -105,8 +109,10 @@ img {
 @media (max-width: 860px) {
 
     .topo {
-        backdrop-filter: none;
-    }
+    backdrop-filter: none;
+    background: transparent;
+    border-bottom: none;
+}
 
     .menu-burger {
         display: flex;
@@ -122,12 +128,28 @@ img {
         align-items: center;
         justify-content: center;
         gap: 28px;
-        background: rgba(46, 36, 30, 0.97);
+        background: transparent;
         opacity: 0;
         pointer-events: none;
         transition: opacity 0.3s ease;
         z-index: 20;
     }
+
+    .menu::before {
+    content: '';
+    position: absolute;
+    inset: -20px;
+    z-index: -1;
+    background-image:
+        linear-gradient(
+            rgba(46, 36, 30, 0.75),
+            rgba(46, 36, 30, 0.75)
+        ),
+        url('imagens/foto.jpeg');
+    background-position: center, center top;
+    background-size: cover, cover;
+    filter: blur(20px);
+}
 
     .menu a {
         font-size: 24px;
